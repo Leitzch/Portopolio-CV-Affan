@@ -1,31 +1,33 @@
-# Panduan Menjalankan & Mengisi Website Portofolio CV (Laravel)
+# Panduan Struktur & Cara Edit Website Portofolio (Laravel MVC Standar)
 
-Website portofolio dan CV ini dibangun dengan **Laravel 13** sehingga bisa langsung dijalankan menggunakan `php artisan serve` tanpa perlu menjalankan Vite/npm terlebih dahulu.
+Website ini disusun mengikuti struktur **MVC standar Laravel**: seluruh **UI/tampilan** berada di `resources/views/`, sedangkan **logika aplikasi** berada di `routes/`, `app/Http/`, dan `app/Models/`.
 
-## 1. Cara Menjalankan Website
-Buka terminal di folder `PORTOPILIO AFFAN`, lalu jalankan seperti biasa:
+## 1. Cara Menjalankan
 ```powershell
 php artisan serve
 ```
-Buka browser ke: **http://127.0.0.1:8000**
+Lalu buka **http://127.0.0.1:8000**
 
-## 2. Cara Mengisi Deskripsi & Data CV Nanti
-Seluruh isi teks (versi **Indonesia** dan **Inggris**), pengalaman, proyek, pendidikan, keahlian, dan kontak terpusat di satu file:
-- **`config/portfolio.php`**
+## 2. Letak UI / Tampilan (`resources/views/`)
+Semua teks dan tampilan halaman bisa langsung diedit di sini:
+- **`resources/views/layouts/app.blade.php`** — Kerangka utama, Navbar (logo `Affan.`, menu navigasi, tombol ID/EN, Dark Mode, Cetak CV) & Footer.
+- **`resources/views/portfolio/index.blade.php`** — Halaman utama yang menggabungkan seluruh bagian.
+- **`resources/views/portfolio/partials/hero.blade.php`** — Badge status, nama, peran, deskripsi singkat, tombol aksi, media sosial, & kartu foto profil.
+- **`resources/views/portfolio/partials/about.blade.php`** — Bagian 01 Tentang Saya & 4 kartu ringkasan (IPK 3.75, 3 Proyek Web, Asprak DWBI, 3 Bahasa).
+- **`resources/views/portfolio/partials/experience.blade.php`** — Bagian 02 Pengalaman (Asprak DWBI, Bendahara II UKM Basket, Magang Industri PT Indalex).
+- **`resources/views/portfolio/partials/projects.blade.php`** — Bagian 03 Portofolio Proyek Web (**Web Fruvit**, **Web Siar**, **Web Si-Kokin**) termasuk isi popup detailnya.
+- **`resources/views/portfolio/partials/skills.blade.php`** — Bagian 04 Keahlian & Bahasa.
+- **`resources/views/portfolio/partials/education.blade.php`** — Bagian 05 Pendidikan & Aktivitas Utama.
+- **`resources/views/portfolio/partials/contact.blade.php`** — Bagian 06 Kontak Langsung & Formulir Pesan.
 
-Anda bisa:
-- **Opsi A (Paling Mudah):** Kirimkan deskripsi/CV Anda lewat chat, nanti langsung diisikan ke `config/portfolio.php`.
-- **Opsi B (Edit Sendiri):** Ubah bagian bertanda `[...]` di `config/portfolio.php`. Setelah selesai, ubah `'show_draft_banner' => false` untuk menghilangkan banner Mode Draf.
+## 3. Letak Logika Aplikasi
+- **Routing (URL):** `routes/web.php`
+- **Controller (alur halaman, ganti bahasa session, simpan pesan):** `app/Http/Controllers/PortfolioController.php`
+- **Validasi Form (Form Request):** `app/Http/Requests/StoreContactMessageRequest.php`
+- **Model & Database:** `app/Models/ContactMessage.php` + `database/migrations/2026_12_26_000001_create_contact_messages_table.php`
+- **Gaya & Interaksi Frontend:** `public/css/portfolio.css` & `public/js/portfolio.js`
 
-## 3. Menambahkan Foto Profil & Gambar Proyek
-1. Simpan gambar di folder **`public/images/`** (misalnya `public/images/foto.jpg`).
-2. Di `config/portfolio.php`, isi `'avatar_url' => 'images/foto.jpg'` (dan `'image_url' => 'images/proyek-1.jpg'` untuk gambar proyek).
-
-## 4. Melihat Pesan Masuk dari Formulir Kontak
-Formulir kontak menyimpan pesan ke database SQLite (`database/database.sqlite`, tabel `contact_messages`). Untuk melihat pesan masuk lewat terminal:
-```powershell
-php artisan tinker --execute="App\Models\ContactMessage::latest()->get()->toArray()"
-```
-
-## 5. Cetak / Simpan CV (PDF)
-Klik tombol **Cetak / PDF CV** (atau **Simpan CV (PDF)**) di website lalu pilih **Save as PDF**. Format cetak otomatis berubah menjadi tata letak CV A4 rapi sesuai bahasa (ID / EN) yang sedang aktif.
+## 4. Menambah Foto Profil & Screenshot Proyek
+Simpan gambar di **`public/images/`**, lalu pasang tag `<img>` di:
+- Foto profil → `resources/views/portfolio/partials/hero.blade.php`
+- Screenshot proyek → `resources/views/portfolio/partials/projects.blade.php`

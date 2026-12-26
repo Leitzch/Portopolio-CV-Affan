@@ -1,2 +1,4 @@
-Simpan foto profil (misal: foto.jpg) dan gambar pratinjau proyek (misal: proyek-1.jpg) di folder public/images/ ini,
-lalu atur path-nya di config/portfolio.php (contoh: 'avatar_url' => 'images/foto.jpg').
+Simpan foto profil (misal: foto.jpg) dan screenshot proyek (fruvit.jpg, siar.jpg, si-kokin.jpg) di folder public/images/ ini.
+Lalu tampilkan di:
+- Foto profil: resources/views/portfolio/partials/hero.blade.php
+- Gambar proyek: resources/views/portfolio/partials/projects.blade.php

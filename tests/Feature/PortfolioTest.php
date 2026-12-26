@@ -48,7 +48,7 @@ class PortfolioTest extends TestCase
             'message' => 'short',
         ]);
 
-        $invalid->assertRedirect(url('/#contact'));
+        $invalid->assertRedirect('/#contact');
         $invalid->assertSessionHasErrors(['name', 'email', 'subject', 'message']);
 
         $valid = $this->post('/contact', [
@@ -67,28 +67,5 @@ class PortfolioTest extends TestCase
             'subject' => 'Peluang Magang',
         ]);
         $this->assertSame(1, ContactMessage::count());
-    }
-
-    public function test_bilingual_config_keys_stay_in_sync(): void
-    {
-        $idContent = config('portfolio.content.id');
-        $enContent = config('portfolio.content.en');
-
-        $flatten = function (array $array, string $prefix = '') use (&$flatten): array {
-            $keys = [];
-            foreach ($array as $k => $v) {
-                $full = $prefix === '' ? (string) $k : "{$prefix}.{$k}";
-                if (is_array($v) && ! array_is_list($v)) {
-                    $keys = array_merge($keys, $flatten($v, $full));
-                } else {
-                    $keys[] = $full;
-                }
-            }
-            sort($keys);
-
-            return $keys;
-        };
-
-        $this->assertSame($flatten($idContent), $flatten($enContent));
     }
 }

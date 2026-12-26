@@ -1,29 +1,10 @@
 (function () {
   "use strict";
 
-  var RUNTIME = window.PORTFOLIO_RUNTIME || {};
   var toastTimer = null;
 
   function $(id) {
     return document.getElementById(id);
-  }
-
-  function escapeHtml(str) {
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
-  function safeUrl(url) {
-    if (!url || typeof url !== "string") return "";
-    var trimmed = url.trim();
-    if (/^(https?:\/\/|mailto:|tel:|\/|\.?\/)/i.test(trimmed)) {
-      return trimmed;
-    }
-    return "";
   }
 
   function showToast(message) {
@@ -76,25 +57,6 @@
     });
   }
 
-  function initDraftBanner() {
-    var banner = $("draft-banner");
-    var closeBtn = $("draft-banner-close");
-    if (!banner || !closeBtn) return;
-
-    try {
-      if (sessionStorage.getItem("portfolio_draft_hidden") === "1") {
-        banner.hidden = true;
-      }
-    } catch (e) {}
-
-    closeBtn.addEventListener("click", function () {
-      banner.hidden = true;
-      try {
-        sessionStorage.setItem("portfolio_draft_hidden", "1");
-      } catch (e) {}
-    });
-  }
-
   function initMobileMenu() {
     var toggle = $("mobile-menu-toggle");
     var drawer = $("mobile-drawer");
@@ -119,12 +81,7 @@
   function initCvTriggers() {
     document.querySelectorAll("[data-cv-trigger]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var external = safeUrl(RUNTIME.externalCvUrl);
-        if (external) {
-          window.open(external, "_blank", "noopener,noreferrer");
-        } else {
-          window.print();
-        }
+        window.print();
       });
     });
   }
@@ -164,102 +121,43 @@
     });
   }
 
-  function openProjectModal(projectId) {
-    var projectsData = RUNTIME.projects;
-    if (!projectsData || !Array.isArray(projectsData.items)) return;
-
-    var proj = projectsData.items.find(function (p) {
-      return p.id === projectId;
-    });
-    if (!proj) return;
-
-    var labels = projectsData.modal_labels || {};
-    var highlightsHtml =
-      proj.highlights && proj.highlights.length
-        ? '<div class="modal__section-label">' + escapeHtml(labels.highlights || "Highlights") + "</div>" +
-          "<ul>" +
-          proj.highlights
-            .map(function (h) {
-              return "<li>" + escapeHtml(h) + "</li>";
-            })
-            .join("") +
-          "</ul>"
-        : "";
-
-    var tagsHtml =
-      proj.tags && proj.tags.length
-        ? '<div class="modal__section-label">' + escapeHtml(labels.tools || "Tools") + "</div>" +
-          '<div class="tag-list">' +
-          proj.tags
-            .map(function (tag) {
-              return '<span class="tag">' + escapeHtml(tag) + "</span>";
-            })
-            .join("") +
-          "</div>"
-        : "";
-
-    var actions = [];
-    var demoHref = safeUrl(proj.demo_url);
-    var repoHref = safeUrl(proj.repo_url);
-    if (demoHref) {
-      actions.push(
-        '<a class="btn btn--primary btn--sm" href="' + escapeHtml(demoHref) + '" target="_blank" rel="noopener noreferrer">' +
-          escapeHtml(projectsData.live_demo || "Live Demo") + " &#8599;</a>"
-      );
-    }
-    if (repoHref) {
-      actions.push(
-        '<a class="btn btn--secondary btn--sm" href="' + escapeHtml(repoHref) + '" target="_blank" rel="noopener noreferrer">' +
-          escapeHtml(projectsData.source_code || "Source") + " &#8599;</a>"
-      );
-    }
-
-    $("modal-body").innerHTML =
-      '<h3 class="modal__title" id="modal-title">' + escapeHtml(proj.title) + "</h3>" +
-      '<div class="modal__meta-grid">' +
-        '<div class="modal__meta-box"><span>' + escapeHtml(labels.role || "Role") + "</span><strong>" + escapeHtml(proj.role) + "</strong></div>" +
-        '<div class="modal__meta-box"><span>' + escapeHtml(labels.year || "Year") + "</span><strong>" + escapeHtml(proj.year) + "</strong></div>" +
-        '<div class="modal__meta-box"><span>' + escapeHtml(labels.category || "Category") + "</span><strong>" + escapeHtml(proj.category) + "</strong></div>" +
-      "</div>" +
-      '<div class="modal__section-label">' + escapeHtml(labels.overview || "Overview") + "</div>" +
-      "<p>" + escapeHtml(proj.full_desc || proj.short_desc) + "</p>" +
-      highlightsHtml +
-      tagsHtml +
-      (actions.length ? '<div class="modal__actions">' + actions.join("") + "</div>" : "");
-
-    var modal = $("project-modal");
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-    var dialog = modal.querySelector(".modal__dialog");
-    if (dialog) dialog.focus();
-  }
-
-  function closeProjectModal() {
-    var modal = $("project-modal");
-    if (!modal || modal.hidden) return;
-    modal.hidden = true;
-    document.body.style.overflow = "";
-  }
-
   function initProjectModal() {
     var grid = $("projects-grid");
     var modal = $("project-modal");
-    if (!grid || !modal) return;
+    var modalBody = $("modal-body");
+    if (!grid || !modal || !modalBody) return;
+
+    function closeModal() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    }
 
     grid.addEventListener("click", function (e) {
-      var trigger = e.target.closest("[data-project-id]");
+      var trigger = e.target.closest("[data-open-modal]");
       if (!trigger) return;
-      openProjectModal(trigger.getAttribute("data-project-id"));
+
+      var card = trigger.closest(".project-card");
+      var tpl = card ? card.querySelector(".project-modal-template") : null;
+      if (!tpl) return;
+
+      modalBody.innerHTML = "";
+      modalBody.appendChild(tpl.content.cloneNode(true));
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+
+      var dialog = modal.querySelector(".modal__dialog");
+      if (dialog) dialog.focus();
     });
 
     modal.addEventListener("click", function (e) {
       if (e.target.closest("[data-modal-close]")) {
-        closeProjectModal();
+        closeModal();
       }
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeProjectModal();
+      if (e.key === "Escape") closeModal();
     });
   }
 
@@ -314,7 +212,6 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initThemeToggle();
-    initDraftBanner();
     initMobileMenu();
     initCvTriggers();
     initCopyEmail();
