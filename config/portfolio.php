@@ -69,11 +69,11 @@ return [
                 'eyebrow' => 'Profil Singkat',
                 'title' => 'Tentang Saya',
                 'paragraphs' => [
-                    'Saya merupakan mahasiswa semester 5 Program Studi Sistem Informasi di Telkom University Jakarta yang memiliki minat besar dalam bidang pengembangan ide bisnis berbasis teknologi dan pengelolaan data. Saya tertarik mempelajari lebih dalam bagaimana data dapat dimanfaatkan untuk mendukung pengambilan keputusan yang efektif melalui tools seperti Pentaho dan MySQL.',
+                    'Saya merupakan mahasiswa semester 7 Program Studi Sistem Informasi di Telkom University Jakarta yang memiliki minat besar dalam bidang pengembangan ide bisnis berbasis teknologi dan pengelolaan data. Saya tertarik mempelajari lebih dalam bagaimana data dapat dimanfaatkan untuk mendukung pengambilan keputusan yang efektif melalui tools seperti Pentaho dan MySQL.',
                     'Selain fokus pada aspek teknis—termasuk pengalaman membangun beberapa proyek web seperti Fruvit, Siar, dan Si-Kokin serta berperan aktif sebagai Asisten Praktikum DWBI—saya juga memiliki ketertarikan terhadap inovasi digital dan manajemen proyek, terutama yang berkaitan dengan solusi teknologi informasi di dunia bisnis modern.',
                 ],
                 'highlights' => [
-                    ['value' => '3.75', 'label' => 'IPK Saat Ini', 'note' => 'Skala 4.00 • Semester 5'],
+                    ['value' => '3.76', 'label' => 'IPK Saat Ini', 'note' => 'Skala 4.00 • Semester 7'],
                     ['value' => '3', 'label' => 'Proyek Web', 'note' => 'Fruvit, Siar & Si-Kokin'],
                     ['value' => 'DWBI', 'label' => 'Asisten Praktikum', 'note' => 'Telkom University Jakarta'],
                     ['value' => '3 Bahasa', 'label' => 'Kemampuan Bahasa', 'note' => 'ID, English & Japanese'],
