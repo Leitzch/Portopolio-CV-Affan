@@ -13,17 +13,17 @@
       <div class="about-prose reveal">
         @if ($isEn)
           <p>
-            I am a 5th-semester Information Systems undergraduate at Telkom University Jakarta with a strong passion for developing technology-based business ideas and managing data. I am eager to explore how data can be leveraged to support effective decision-making using tools such as Pentaho and MySQL.
+            I am a 7th-semester Information Systems undergraduate at Telkom University Jakarta with a strong passion for developing technology-based business ideas and managing data. I am eager to explore how data can be leveraged to support effective decision-making using tools such as Pentaho and MySQL.
           </p>
           <p>
-            Alongside technical work—including building web projects such as Fruvit, Siar, and Si-Kokin and serving as a Data Warehouse &amp; Business Intelligence (DWBI) Teaching Assistant—I have a keen interest in digital innovation and project management, particularly IT-enabled solutions for modern businesses.
+            Alongside technical work including building web projects such as Fruvit, Siar, and Si-Kokin and serving as a Data Warehouse &amp; Business Intelligence (DWBI) Teaching Assistant—I have a keen interest in digital innovation and project management, particularly IT-enabled solutions for modern businesses.
           </p>
         @else
           <p>
-            Saya merupakan mahasiswa semester 5 Program Studi Sistem Informasi di Telkom University Jakarta yang memiliki minat besar dalam bidang pengembangan ide bisnis berbasis teknologi dan pengelolaan data. Saya tertarik mempelajari lebih dalam bagaimana data dapat dimanfaatkan untuk mendukung pengambilan keputusan yang efektif melalui tools seperti Pentaho dan MySQL.
+            Saya merupakan mahasiswa semester 7 Program Studi Sistem Informasi di Telkom University Jakarta yang memiliki minat besar dalam bidang pengembangan ide bisnis berbasis teknologi dan pengelolaan data. Saya tertarik mempelajari lebih dalam bagaimana data dapat dimanfaatkan untuk mendukung pengambilan keputusan yang efektif melalui tools seperti Pentaho dan MySQL.
           </p>
           <p>
-            Selain fokus pada aspek teknis—termasuk pengalaman membangun beberapa proyek web seperti Fruvit, Siar, dan Si-Kokin serta berperan aktif sebagai Asisten Praktikum DWBI—saya juga memiliki ketertarikan terhadap inovasi digital dan manajemen proyek, terutama yang berkaitan dengan solusi teknologi informasi di dunia bisnis modern.
+            Selain fokus pada aspek teknis termasuk pengalaman membangun beberapa proyek web seperti Fruvit, Siar, dan Si-Kokin serta berperan aktif sebagai Asisten Praktikum DWBI—saya juga memiliki ketertarikan terhadap inovasi digital dan manajemen proyek, terutama yang berkaitan dengan solusi teknologi informasi di dunia bisnis modern.
           </p>
         @endif
       </div>
@@ -32,7 +32,7 @@
         <div class="stat-card">
           <div class="stat-card__value">3.75</div>
           <div class="stat-card__label">{{ $isEn ? 'Current GPA' : 'IPK Saat Ini' }}</div>
-          <div class="stat-card__note">{{ $isEn ? 'Out of 4.00 • Semester 5' : 'Skala 4.00 • Semester 5' }}</div>
+          <div class="stat-card__note">{{ $isEn ? 'Out of 4.00 • Semester 7' : 'Skala 4.00 • Semester 7' }}</div>
         </div>
         <div class="stat-card">
           <div class="stat-card__value">3</div>

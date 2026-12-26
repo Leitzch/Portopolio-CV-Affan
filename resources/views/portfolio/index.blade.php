@@ -15,6 +15,5 @@
   @include('portfolio.partials.experience')
   @include('portfolio.partials.projects')
   @include('portfolio.partials.skills')
-  @include('portfolio.partials.education')
   @include('portfolio.partials.contact')
 @endsection

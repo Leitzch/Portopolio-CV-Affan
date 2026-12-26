@@ -29,7 +29,7 @@
             </p>
           </div>
           <div class="timeline-item__meta">
-            <span class="meta-badge">{{ $isEn ? 'Present' : 'Saat Ini' }}</span>
+            <span class="meta-badge">{{ $isEn ? 'Sep 2025 - Des 2026' : 'Sep 2025 - Des 2026' }}</span>
             <span>Jakarta, Indonesia</span>
             <span class="meta-badge">{{ $isEn ? 'Academic' : 'Akademik' }}</span>
           </div>

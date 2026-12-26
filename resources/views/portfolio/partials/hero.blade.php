@@ -2,29 +2,15 @@
 <section id="top" class="hero section">
   <div class="container hero-grid">
     <div class="hero-content reveal">
-      {{-- Badge status di bagian atas --}}
-      <div class="status-pill no-print">
-        <span class="status-pill__dot" aria-hidden="true"></span>
-        <span>
-          {{ $isEn
-            ? 'Information Systems Student • Open to Internships & Collaborations'
-            : 'Mahasiswa Sistem Informasi • Terbuka untuk Magang & Kolaborasi' }}
-        </span>
-      </div>
-
+    
       <p class="hero-greeting">{{ $isEn ? "Hello, I'm" : 'Halo, saya' }}</p>
       <h1 class="hero-name">Muhamad Affan Febryan Tanjung</h1>
-      <p class="hero-role">
-        {{ $isEn
-          ? 'Information Systems Student • Data, DWBI & Web Development'
-          : 'Mahasiswa Sistem Informasi • Data, DWBI & Pengembangan Web' }}
-      </p>
-
+     
       {{-- Deskripsi singkat di bawah nama --}}
       <p class="hero-summary">
         {{ $isEn
-          ? '5th-semester Information Systems student at Telkom University Jakarta with a strong interest in technology-driven business development, data management (Pentaho & MySQL), digital innovation, project management, and web application development.'
-          : 'Mahasiswa semester 5 Program Studi Sistem Informasi di Telkom University Jakarta dengan minat besar pada pengembangan ide bisnis berbasis teknologi, pengelolaan data (Pentaho & MySQL), inovasi digital, manajemen proyek, dan pengembangan aplikasi web.' }}
+          ? '7th-semester Information Systems student at Telkom University Jakarta with a strong interest in technology-driven business development, data management (Pentaho & MySQL), digital innovation, project management, and web application development.'
+          : 'Mahasiswa semester 7 Program Studi Sistem Informasi di Telkom University Jakarta dengan minat besar pada pengembangan ide bisnis berbasis teknologi, pengelolaan data (Pentaho & MySQL), inovasi digital, manajemen proyek, dan pengembangan aplikasi web.' }}
       </p>
 
       <div class="hero-actions no-print">
@@ -71,10 +57,7 @@
     <!-- Kartu Profil Samping -->
     <aside class="hero-card reveal" aria-label="{{ $isEn ? 'Profile summary' : 'Ringkasan profil' }}">
       <div class="avatar-frame">
-        {{-- Jika sudah punya foto di public/images/foto.jpg, ganti baris monogram di bawah dengan:
-             <img src="{{ asset('images/foto.jpg') }}" alt="Muhamad Affan Febryan Tanjung" /> --}}
-        <div class="avatar-monogram" aria-hidden="true">AF</div>
-        <span class="avatar-caption">{{ $isEn ? 'Ready for profile photo' : 'Siap diisi foto profil' }}</span>
+        <img src="{{ asset('images/Fotoprofile.jpeg') }}" alt="Muhamad Affan Febryan Tanjung" />
       </div>
 
       <dl class="quick-info-grid">

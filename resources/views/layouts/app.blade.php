@@ -41,7 +41,7 @@
     <div class="container header-inner">
       {{-- Edit nama / logo pojok kiri atas di sini --}}
       <a href="#top" class="brand" aria-label="Home">
-        <span class="brand__name">Affan</span><span class="brand__dot" aria-hidden="true">.</span>
+        <span class="brand__name">Portopolio</span><span class="brand__dot" aria-hidden="true">.</span>
       </a>
 
       <nav class="nav-desktop" aria-label="{{ $isEn ? 'Primary navigation' : 'Navigasi utama' }}">
@@ -49,7 +49,6 @@
         <a href="#experience" class="nav-link">{{ $isEn ? 'Experience' : 'Pengalaman' }}</a>
         <a href="#projects" class="nav-link">{{ $isEn ? 'Projects' : 'Portofolio' }}</a>
         <a href="#skills" class="nav-link">{{ $isEn ? 'Skills' : 'Keahlian' }}</a>
-        <a href="#education" class="nav-link">{{ $isEn ? 'Education' : 'Pendidikan' }}</a>
         <a href="#contact" class="nav-link">{{ $isEn ? 'Contact' : 'Kontak' }}</a>
       </nav>
 
@@ -130,7 +129,6 @@
         <a href="#experience" class="mobile-nav-link">{{ $isEn ? 'Experience' : 'Pengalaman' }}</a>
         <a href="#projects" class="mobile-nav-link">{{ $isEn ? 'Projects' : 'Portofolio' }}</a>
         <a href="#skills" class="mobile-nav-link">{{ $isEn ? 'Skills' : 'Keahlian' }}</a>
-        <a href="#education" class="mobile-nav-link">{{ $isEn ? 'Education' : 'Pendidikan' }}</a>
         <a href="#contact" class="mobile-nav-link">{{ $isEn ? 'Contact' : 'Kontak' }}</a>
         <button type="button" class="btn btn--primary mobile-cv-btn" data-cv-trigger>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

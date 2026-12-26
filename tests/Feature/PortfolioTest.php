@@ -20,8 +20,8 @@ class PortfolioTest extends TestCase
         $response->assertSee('PT Indalex');
         $response->assertSee('UKM Basket');
         $response->assertSee('Web Fruvit');
-        $response->assertSee('Web Siar');
-        $response->assertSee('Web Si-Kokin');
+        $response->assertSee('SIAR — Sistem Informasi Arsip');
+        $response->assertSee('SIKOKIN — Sistem Informasi Kontrak Kinerja');
     }
 
     public function test_language_switcher_toggles_to_english_and_back(): void
@@ -31,9 +31,9 @@ class PortfolioTest extends TestCase
         $enResponse = $this->get('/');
         $enResponse->assertStatus(200);
         $enResponse->assertSee('About Me');
-        $enResponse->assertSee('Fruvit Web');
-        $enResponse->assertSee('Siar Web');
-        $enResponse->assertSee('Si-Kokin Web');
+        $enResponse->assertSee('Fruvit — Fresh Fruit Ordering Web');
+        $enResponse->assertSee('SIAR — Archive');
+        $enResponse->assertSee('SIKOKIN — Performance Contract System');
 
         $this->get('/lang/id')->assertRedirect('/');
         $this->get('/')->assertSee('Tentang Saya');

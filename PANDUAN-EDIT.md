@@ -17,8 +17,7 @@ Semua teks dan tampilan halaman bisa langsung diedit di sini:
 - **`resources/views/portfolio/partials/experience.blade.php`** — Bagian 02 Pengalaman (Asprak DWBI, Bendahara II UKM Basket, Magang Industri PT Indalex).
 - **`resources/views/portfolio/partials/projects.blade.php`** — Bagian 03 Portofolio Proyek Web (**Web Fruvit**, **Web Siar**, **Web Si-Kokin**) termasuk isi popup detailnya.
 - **`resources/views/portfolio/partials/skills.blade.php`** — Bagian 04 Keahlian & Bahasa.
-- **`resources/views/portfolio/partials/education.blade.php`** — Bagian 05 Pendidikan & Aktivitas Utama.
-- **`resources/views/portfolio/partials/contact.blade.php`** — Bagian 06 Kontak Langsung & Formulir Pesan.
+- **`resources/views/portfolio/partials/contact.blade.php`** — Bagian 05 Kontak Langsung & Formulir Pesan.
 
 ## 3. Letak Logika Aplikasi
 - **Routing (URL):** `routes/web.php`

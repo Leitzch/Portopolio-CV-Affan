@@ -1,9 +1,9 @@
-<!-- 06. KONTAK & FORMULIR PESAN -->
-<section id="contact" class="section no-print">
+<!-- 05. KONTAK & FORMULIR PESAN -->
+<section id="contact" class="section section--tinted no-print">
   <div class="container">
     <div class="section-header reveal">
       <div class="section-meta">
-        <span class="section-number">06</span>
+        <span class="section-number">05</span>
         <span class="section-eyebrow">{{ $isEn ? 'Get in Touch' : 'Terhubung' }}</span>
       </div>
       <h2 class="section-title">{{ $isEn ? "Let's Connect" : 'Mari Berdiskusi' }}</h2>
